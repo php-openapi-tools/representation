@@ -18,14 +18,14 @@ final readonly class Type
         public string $type,
         public string|null $format,
         public string|null $pattern,
-        public string|Schema|Type|array $payload,
+        public string|Schema|self|array $payload,
         public bool $nullable,
     ) {
     }
 
     public function namespace(Namespace_ $namespace): Namespaced\Property\Type
     {
-        if ($this->payload instanceof Schema || $this->payload instanceof Type) {
+        if ($this->payload instanceof Schema || $this->payload instanceof self) {
             $payload = $this->payload->namespace($namespace);
         } elseif (is_array($this->payload)) {
             $payload = [];

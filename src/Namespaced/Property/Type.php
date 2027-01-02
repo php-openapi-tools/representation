@@ -14,7 +14,7 @@ final readonly class Type
         public string $type,
         public string|null $format,
         public string|null $pattern,
-        public string|Schema|Type|array $payload,
+        public string|Schema|self|array $payload,
         public bool $nullable,
     ) {
     }
